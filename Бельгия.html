@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Туры в Бельгию</title>
+    <link rel="stylesheet" href="ссс.css">
+</head>
+
+<body>
+  <header><a href="гс.html"><font><p class="logo"><font size="6"><font color="yellow">Ту</font><font color="blue">Чух</font><font color="yellow">Ту</font><font color="blue">Чух</font></font></p></a><div class="logop"><font size="4"><a href="#" id="personalAccountBtn"alink="black" vlink="black" link="black"><span class="nowrap">Личный кабинет</span>   </a>  <a href="#ТУРЫ" alink="black" vlink="black" link="black">Туры  </a> <a href="#ОТЗЫВЫ" alink="black" vlink="black" link="black">Отзывы   </a> <a href="#2" alink="black" vlink="black" link="black">Связаться</a></font></div></p>
+</header>
+    <div class="container">
+        <img src="img/Бельгия.jpg" alt="" width="100%"
+        height="500px">
+        <h1>ТУРЫ В БЕЛЬГИЮ</h1> 
+        <h2 align="center"><font color="white">Брюссель</font></h2>
+        <div class="img-center"><img src="img/Брюссель.webp" width="98%" alt=""  height="600px"></div>
+        <p class="Brus" align="center"><font size="12px">Стоимость: 71 тыс. руб.<br>
+Три недели отпуска в столице Бельгии</font></p>
+<button class="distribut" onclick="showModal('Насладитесь отелем 5 звёзд и лучшей экскурсией в стране за малые деньги!')"><font size="6px">Подробнее</font></button>
+<div id="myModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <p id="modalText"></p>
+    </div>
+</div>
+    <h2 align="center" class="step"><font color="white">Спа</font></h2>
+    <div class="img-center"><img src="img/Спа.webp" width="98%" alt=""  height="600px"></div>
+    <p class="Brus" align="center"><font size="12px">Стоимость: 82 тыс. руб.<br>
+Две недели отпуска в лучшем городе для отдыха в стране!</font></p>
+<button class="distribut"><font size="6px" onclick="showModal('Проведите целый день в одном из лучших спа центров в мире за условную цену!')">Подробнее</font></button>
+<h2 align="center" class="step"><font color="white">Шарлеруа</font></h2>
+ <div class="img-center"><img src="img/iШарлеруа.webp" width="98%" alt=""  height="600px"></div>
+ <p class="Brus" align="center"><font size="12px">Стоимость: 67 тыс. руб. <br>
+Десять дней отдыха в одном из прекраснейших городов в Бельгии!!</font></p>
+<button class="distribut" onclick="showModal('Сходите в великий музей фотографий или посетите музей изящных искусств в одном из древнейших городов мира!')"><font size="6px">Подробнее</font></button>
+<div id="myModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <p id="modalText"></p>
+    </div>
+</div>
+  </div>
+
+    <div class="footer"><p class="footer-text"><font size="4px">© 2021 Все права защищены</font></p>
+</div>
+<script>
+function showModal(text) {
+    document.getElementById('modalText').innerHTML = text;
+    document.getElementById('myModal').style.display = 'block';
+}
+
+function closeModal() {
+    document.getElementById('myModal').style.display = 'none';
+}
+
+window.onclick = function(event) {
+    var modal = document.getElementById('myModal');
+    if (event.target === modal) {
+        modal.style.display = 'none';
+    }
+}
+ // Функция для проверки и восстановления статуса при загрузке страницы
+    function checkUserStatus() {
+        // Проверяем, есть ли сохраненный статус
+        const savedStatus = localStorage.getItem('userStatus');
+        
+        // Если статус есть, значит пользователь уже авторизован
+        if (savedStatus === 'registered' || savedStatus === 'loggedin' || savedStatus === 'admin') {
+            // Можно обновить что-то на странице, если нужно
+            console.log('Пользователь авторизован как:', savedStatus);
+            return true;
+        }
+        return false;
+    }
+    
+    // Проверяем статус при загрузке страницы
+    checkUserStatus();
+    
+    // Код для кнопки "Личный кабинет"
+    document.getElementById('personalAccountBtn').addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        const userStatus = localStorage.getItem('userStatus');
+        
+        if (userStatus === 'registered') {
+            window.location.href = 'Личный_кабинет.html';
+        } 
+        else if (userStatus === 'loggedin') {
+            window.location.href = 'вход.html';
+        } 
+        else if (userStatus === 'admin') {
+            window.location.href = 'Вход_как_админ.html';
+        } 
+        else {
+            alert('Пожалуйста, войдите или зарегистрируйтесь');
+            window.location.href = 'Регистрация.html';
+        }
+    });
+</script>
+</body>
+</html>

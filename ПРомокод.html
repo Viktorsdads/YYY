@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ввод промокода</title>
+    <link rel="stylesheet" href="ссс.css">
+</head>
+<body>
+  <header><a href="гс.html"><font><p class="logo"><font size="6"><font color="yellow">Ту</font><font color="blue">Чух</font><font color="yellow">Ту</font><font color="blue">Чух</font></font></p></a><div class="logop"><font size="4"><a href="#" id="personalAccountBtn"alink="black" vlink="black" link="black"><span class="nowrap">Личный кабинет</span>   </a>  <a href="#ТУРЫ" alink="black" vlink="black" link="black">Туры  </a> <a href="#ОТЗЫВЫ" alink="black" vlink="black" link="black">Отзывы   </a> <a href="#2" alink="black" vlink="black" link="black">Связаться</a></font></div></p>
+</header>
+    <div class="container">
+        <center><h1>ВВЕСТИ ПРОМОКОД</h1>
+       <div class="fun-promo"> <button onclick="pasteFromClipboard()" class="promo-but"> Вставить</button>
+<input type="text" style="right: 500px;position: relative; " id="myInput" placeholder="Ввести промокод" style="width: 300px;" class="sp-input">
+   </center></div>
+   <div class="promon-but"><button id="myButton" >Активировать</button></div>
+</div>
+
+<div style="height: 100vh;"></div>
+    <div class="footer"><p class="footer-text"><font size="4px">© 2021 Все права защищены</font></p>
+</div>
+<script>
+async function pasteFromClipboard() {
+    try {
+        const text = await navigator.clipboard.readText();
+        document.getElementById('myInput').value = text;
+        alert('Текст вставлен!');
+    } catch(err) {
+        alert('Ошибка: ' + err.message);
+    }
+}
+</script>
+<script>
+document.getElementById('myButton').onclick = function() {
+    alert('Промокод активирован и будет учтён при оплате');
+};
+document.getElementById('myButton').onclick = function() {
+    const input = document.getElementById('myInput');
+    
+    if (input.value.trim() === '') {
+        alert('Пожалуйста, заполните поле');
+        return; // Останавливаем выполнение
+    }
+    
+    // Твое сообщение (которое уже есть)
+    alert('Промокод активирован и будет учтён при оплате');
+     // Функция для проверки и восстановления статуса при загрузке страницы
+    function checkUserStatus() {
+        // Проверяем, есть ли сохраненный статус
+        const savedStatus = localStorage.getItem('userStatus');
+        
+        // Если статус есть, значит пользователь уже авторизован
+        if (savedStatus === 'registered' || savedStatus === 'loggedin' || savedStatus === 'admin') {
+            // Можно обновить что-то на странице, если нужно
+            console.log('Пользователь авторизован как:', savedStatus);
+            return true;
+        }
+        return false;
+    }
+    
+    // Проверяем статус при загрузке страницы
+    checkUserStatus();
+    
+    // Код для кнопки "Личный кабинет"
+    document.getElementById('personalAccountBtn').addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        const userStatus = localStorage.getItem('userStatus');
+        
+        if (userStatus === 'registered') {
+            window.location.href = 'Личный_кабинет.html';
+        } 
+        else if (userStatus === 'loggedin') {
+            window.location.href = 'вход.html';
+        } 
+        else if (userStatus === 'admin') {
+            window.location.href = 'Вход_как_админ.html';
+        } 
+        else {
+            alert('Пожалуйста, войдите или зарегистрируйтесь');
+            window.location.href = 'Регистрация.html';
+        }
+    });
+};
+</script>
+</body>
+</html>

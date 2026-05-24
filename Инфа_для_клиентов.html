@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Информация для клиентов</title>
+    <link rel="stylesheet" href="ссс.css">
+</head>
+ 
+<body>
+    <header><a href="гс.html"><font><p class="logo"><font size="6"><font color="yellow">Ту</font><font color="blue">Чух</font><font color="yellow">Ту</font><font color="blue">Чух</font></font></p></a><div class="logop"><font size="4"><a href="#" id="personalAccountBtn"alink="black" vlink="black" link="black"><span class="nowrap">Личный кабинет</span>   </a>  <a href="#ТУРЫ" alink="black" vlink="black" link="black">Туры  </a> <a href="#ОТЗЫВЫ" alink="black" vlink="black" link="black">Отзывы   </a> <a href="#2" alink="black" vlink="black" link="black">Связаться</a></font></div></p>
+</header>
+    <div class="container">
+        <center><h1>ИНФОРМАЦИЯ ДЛЯ КЛИЕНТОВ</h1></center>
+        <font color="white" size="14"><p>   Туристическое агентство<br>    
+  "ТуЧух ТуЧух" работает на <br>
+  территории Российской  <br>
+  Федерации согласованно с ФЗ   
+ №132. <br>
+  
+    Каждый пользователь,принявший<br>  
+  запрос на обработку личных  <br>
+  данных будет осведомлен о <br>
+  Политике Конфиденциальности.<br>
+ 
+    Компания "ТУЧух ТуЧух" была  
+  основана 11 декабря 2021 года.
+
+ </p></font>
+    </div>
+    <div class="footer"><p class="footer-text"><font size="4px">© 2021 Все права защищены</font></p>
+</div>
+<script> // Функция для проверки и восстановления статуса при загрузке страницы
+    function checkUserStatus() {
+        // Проверяем, есть ли сохраненный статус
+        const savedStatus = localStorage.getItem('userStatus');
+        
+        // Если статус есть, значит пользователь уже авторизован
+        if (savedStatus === 'registered' || savedStatus === 'loggedin' || savedStatus === 'admin') {
+            // Можно обновить что-то на странице, если нужно
+            console.log('Пользователь авторизован как:', savedStatus);
+            return true;
+        }
+        return false;
+    }
+    
+    // Проверяем статус при загрузке страницы
+    checkUserStatus();
+    
+    // Код для кнопки "Личный кабинет"
+    document.getElementById('personalAccountBtn').addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        const userStatus = localStorage.getItem('userStatus');
+        
+        if (userStatus === 'registered') {
+            window.location.href = 'Личный_кабинет.html';
+        } 
+        else if (userStatus === 'loggedin') {
+            window.location.href = 'вход.html';
+        } 
+        else if (userStatus === 'admin') {
+            window.location.href = 'Вход_как_админ.html';
+        } 
+        else {
+            alert('Пожалуйста, войдите или зарегистрируйтесь');
+            window.location.href = 'Регистрация.html';
+        }
+    });</script>
+</body>
+</html>

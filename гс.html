@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Главная страница</title>
+    <link rel="stylesheet" href="ссс.css">
+</head>
+ 
+<body>
+   <header><a href="гс.html"><font><p class="logo"><font size="6"><font color="yellow">Ту</font><font color="blue">Чух</font><font color="yellow">Ту</font><font color="blue">Чух</font></font></p></a><div class="logop"><font size="4"><a href="#" id="personalAccountBtn"alink="black" vlink="black" link="black"><span class="nowrap">Личный кабинет</span>   </a>  <a href="#ТУРЫ" alink="black" vlink="black" link="black">Туры  </a> <a href="#ОТЗЫВЫ" alink="black" vlink="black" link="black">Отзывы   </a> <a href="#2" alink="black" vlink="black" link="black">Связаться</a></font></div></p>
+</header>
+<div class="container"><div class="poster"><img src="img/Colosseo_2020.jpg" width="100%" height="100%"><p class="Toorpost"><font size="12">Дешевые туры из твоего<br> города лишь у нас!</font></p></div></div>
+  <div class="container"><h1 id="ТУРЫ">НАШИ ТУРЫ</h1>
+<table>
+<tr>
+    <td><a href="Бельгия.html"><div class="circle1"><span><span class="spanish">Бельгия</span></span></div></a></td>
+    <td><a href="Япония.html"><div class="circle2"><span><span class="spanish">Япония</span></span></div></a></td>
+</tr>
+<tr>
+    <td><a href="Китай.html"><div class="circle3"><span><span class="spanish">Китай</span></span></div></a></td>
+    <td><a href="Франция.html"><div class="circle4"><span><span class="spanish">Франция</span></span></div></a></td>
+</tr>
+</table>
+</div>  
+<div class="container">
+    <h1 id="ОТЗЫВЫ">ОТЗЫВЫ О НАШИХ УСЛУГАХ</h1>
+    <table>
+        <tr>
+            <td><div class="rectangle1"><div class="recta1"></div><span class="spanol">Иван,33 года</span><p>Быстро подобрали тур в Бельгию,<br> внедорожники и гостиницы на уровне.<br> Всё чётко, без сюрпризов.</p></div></td>
+            <td><div class="rectangle2"><div class="recta2"></div><span class="spanol">Настя,27 лет</span><p>Съездили с подругойв Китай — всё<br> красиво, как на картинке, даже лучше. Всё продумано до мелочей.</p></div></td>
+        </tr>
+        <tr>
+            <td><div class="rectangle3"><div class="recta3"></div><span class="spanol">Екатерина,37 лет</span><p>Япония с детьми прошла без единой <br>проблемы. Встретили, заселили,<br> море рядом. Рекомендую.</p></div></td>
+            <td><div class="rectangle4"><div class="recta4"></div><span class="spanol">Алексей,30 лет</span><p>Спасли отпуск за 2 дня. Организовали<br> трансфер и отель в Париже лучше, чем я<br> сам бронировал.</p></div></td>
+        </tr>
+    </table>
+</div>
+<div class="container">
+    <h1 id="2">ЗАКАЗАТЬ ТУР</h1>
+    <div class="motocycle"><p><font size="12" color="white"><center>Введите данные</center></font></p>
+    <input id="name" type="text" placeholder="ФИО"  maxlength="50" pattern="[A-Za-zА-Яа-яЁё]+" title="Только буквы" required >
+    <input id="tel" type="tel" placeholder="Номер телефона" maxlength="12" pattern="[0-9]+" title="+7 123 456-78-90" >
+    <input id="email" type="email" placeholder="E-mail" maxlength="50" >
+  <p class="check"><input type="checkbox"><span class="p-check"> Я согласен на обработку личных данный</span></p></p>
+  <button>Связаться</button>
+  
+</div>
+<font size="20"><p class="sale">Спасибо что <br>выбрали именно <br>нашу компанию!<br> промокоду <br> “TuTour”
+скидка на любой <br>тур -15%</p></font>
+</div>
+<div class="footer"><p class="footer-text"><font size="4px">© 2021 Все права защищены</font></p>
+</div>
+<script>
+     // Функция для проверки и восстановления статуса при загрузке страницы
+    function checkUserStatus() {
+        // Проверяем, есть ли сохраненный статус
+        const savedStatus = localStorage.getItem('userStatus');
+        
+        // Если статус есть, значит пользователь уже авторизован
+        if (savedStatus === 'registered' || savedStatus === 'loggedin' || savedStatus === 'admin') {
+            // Можно обновить что-то на странице, если нужно
+            console.log('Пользователь авторизован как:', savedStatus);
+            return true;
+        }
+        return false;
+    }
+    
+    // Проверяем статус при загрузке страницы
+    checkUserStatus();
+    
+    // Код для кнопки "Личный кабинет"
+    document.getElementById('personalAccountBtn').addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        const userStatus = localStorage.getItem('userStatus');
+        
+        if (userStatus === 'registered') {
+            window.location.href = 'Личный_кабинет.html';
+        } 
+        else if (userStatus === 'loggedin') {
+            window.location.href = 'вход.html';
+        } 
+        else if (userStatus === 'admin') {
+            window.location.href = 'Вход_как_админ.html';
+        } 
+        else {
+            alert('Пожалуйста, войдите или зарегистрируйтесь');
+            window.location.href = 'Регистрация.html';
+        }
+    });
+</script>
+</body>
+</html>

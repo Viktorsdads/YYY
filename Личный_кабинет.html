@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный кабинет</title> 
+     <link rel="stylesheet" href="ссс.css">
+</head>
+<body>
+ <header><a href="гс.html"><font><p class="logo"><font size="6"><font color="yellow">Ту</font><font color="blue">Чух</font><font color="yellow">Ту</font><font color="blue">Чух</font></font></p></a><div class="logop"><font size="4"><a href="#" id="personalAccountBtn"alink="black" vlink="black" link="black"><span class="nowrap">Личный кабинет</span>   </a>  <a href="#ТУРЫ" alink="black" vlink="black" link="black">Туры  </a> <a href="#ОТЗЫВЫ" alink="black" vlink="black" link="black">Отзывы   </a> <a href="#2" alink="black" vlink="black" link="black">Связаться</a></font></div></p>
+</header>
+<div class="container">
+        <center><h1>ЛИЧНЫЙ КАБИНЕТ </h1></center>
+   <div id="figure" class="photo" onclick="selectPhoto()">
+    <span class="placeholder">Выбрать фотографию</span>
+</div>
+<a href="#" id="logoutBtn" class="logoutBtn">Выйти</a>
+<!-- Input -->
+<input type="file" id="photoInput" accept="image/*, .jpg, .jpeg, .png, .gif, .webp" style="display: none;">
+    <div class="admin-fio"><center><font size="14" color="white">Иванов <br> Иван <br> Иванович</font></center></div>
+   <a href="Мои_путёвки.html"> <button class="admin-button"><span class="admin-spanish">Мои путёвки</span></button><br></a>
+    <a href="ПРомокод.html"><button class="admin-button"><span class="admin-spani">Ввести промокод</span></button><br></a>
+    <a href="Инфа_для_клиентов.html"><button class="admin-button"><span class="admin-spans">Информация для клиентов</span></button><br></a>
+    <a href="Мои_отзывы.html"><button class="admin-button"><span class="admin-spanish">Мои отзывы </span></button><br></a>
+</div>
+
+    <div class="footer"><p class="footer-text"><font size="4px">© 2021 Все права защищены</font></p>
+</div>
+<script>
+        // Получаем элементы
+const figure = document.getElementById('figure');
+const fileInput = document.getElementById('photoInput');
+
+// Функция открытия выбора файла (для onclick на фигуре)
+function selectPhoto() {
+    fileInput.click();
+}
+function logout() {
+    // Удаляем статус пользователя
+    localStorage.removeItem('userStatus');
+    
+    // Опционально: удаляем другие данные
+    // localStorage.removeItem('userEmail');
+    
+    // Перенаправляем на главную или страницу входа
+    window.location.href = 'гс.html';
+}
+
+// Вешаем на кнопку "Выход"
+document.getElementById('logoutBtn').onclick = logout;
+// Обработчик выбора файла
+fileInput.addEventListener('change', function(event) {
+    const file = event.target.files[0];
+    
+   if (file) {
+        const reader = new FileReader();
+        
+        reader.onload = function(e) {
+            figure.style.backgroundImage = `url(${e.target.result})`;
+            figure.style.backgroundSize = 'cover';
+            figure.style.backgroundPosition = 'center';
+            figure.style.backgroundRepeat = 'no-repeat';
+            
+            // Скрыть плейсхолдер, если есть
+            const placeholder = figure.querySelector('.placeholder');
+            if (placeholder) {
+                placeholder.style.display = 'none';
+            }
+        };
+        
+        reader.readAsDataURL(file);
+    } else if (file) {
+        alert('Пожалуйста, выберите изображение');
+    }
+});
+ // Функция для проверки и восстановления статуса при загрузке страницы
+    function checkUserStatus() {
+        // Проверяем, есть ли сохраненный статус
+        const savedStatus = localStorage.getItem('userStatus');
+        
+        // Если статус есть, значит пользователь уже авторизован
+        if (savedStatus === 'registered' || savedStatus === 'loggedin' || savedStatus === 'admin') {
+            // Можно обновить что-то на странице, если нужно
+            console.log('Пользователь авторизован как:', savedStatus);
+            return true;
+        }
+        return false;
+    }
+    
+    // Проверяем статус при загрузке страницы
+    checkUserStatus();
+    
+    // Код для кнопки "Личный кабинет"
+    document.getElementById('personalAccountBtn').addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        const userStatus = localStorage.getItem('userStatus');
+        
+        if (userStatus === 'registered') {
+            window.location.href = 'Личный_кабинет.html';
+        } 
+        else if (userStatus === 'loggedin') {
+            window.location.href = 'вход.html';
+        } 
+        else if (userStatus === 'admin') {
+            window.location.href = 'Вход_как_админ.html';
+        } 
+        else {
+            alert('Пожалуйста, войдите или зарегистрируйтесь');
+            window.location.href = 'Регистрация.html';
+        }
+    });</script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мои путёвки</title>
+    <link rel="stylesheet" href="ссс.css">
+</head> 
+<body>
+   <header><a href="гс.html"><font><p class="logo"><font size="6"><font color="yellow">Ту</font><font color="blue">Чух</font><font color="yellow">Ту</font><font color="blue">Чух</font></font></p></a><div class="logop"><font size="4"><a href="#" id="personalAccountBtn"alink="black" vlink="black" link="black"><span class="nowrap">Личный кабинет</span>   </a>  <a href="#ТУРЫ" alink="black" vlink="black" link="black">Туры  </a> <a href="#ОТЗЫВЫ" alink="black" vlink="black" link="black">Отзывы   </a> <a href="#2" alink="black" vlink="black" link="black">Связаться</a></font></div></p>
+   </header>
+   <div class="container">
+      <center><h1>МОИ ПУТЁВКИ</h1></center>
+        <p>Киото, Япония.Дата путёвки 29.11.2023 <br>
+            Оценка:
+          
+          <table>
+            <tr>
+                <td><div class="star" data-value="1">★</div></td>
+                <td><div class="star" data-value="2">★</div></td>
+                <td><div class="star" data-value="3">★</div></td>
+                <td><div class="star" data-value="4">★</div></td>
+                <td><div class="star" data-value="5">★</div></td>
+            </tr>  
+           
+            </table> 
+        </p>
+         <img src="img/Киото.webp" alt="" width="294px" height="291px">
+      <p class="spa">Спа, Бельгия.Дата путёвки 14.12.2025 <br>
+        Оценка:</p>
+      
+        <table>
+            <tr>
+                <td><div class="star" data-value="1">★</div></td>
+                <td><div class="star" data-value="2">★</div></td>
+                <td><div class="star" data-value="3">★</div></td>
+                <td><div class="star" data-value="4">★</div></td>
+                <td><div class="star" data-value="5">★</div></td>
+            </tr>  
+           
+            </table> 
+      <img src="img/Спа.webp" alt="" width="404px" height="321px">
+   </div>
+
+
+
+    <div class="footer"><p class="footer-text"><font size="4px">© 2021 Все права защищены</font></p>
+</div>
+<script>
+     // Функция для проверки и восстановления статуса при загрузке страницы
+    function checkUserStatus() {
+        // Проверяем, есть ли сохраненный статус
+        const savedStatus = localStorage.getItem('userStatus');
+        
+        // Если статус есть, значит пользователь уже авторизован
+        if (savedStatus === 'registered' || savedStatus === 'loggedin' || savedStatus === 'admin') {
+            // Можно обновить что-то на странице, если нужно
+            console.log('Пользователь авторизован как:', savedStatus);
+            return true;
+        }
+        return false;
+    }
+    
+    // Проверяем статус при загрузке страницы
+    checkUserStatus();
+    
+    // Код для кнопки "Личный кабинет"
+    document.getElementById('personalAccountBtn').addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        const userStatus = localStorage.getItem('userStatus');
+        
+        if (userStatus === 'registered') {
+            window.location.href = 'Личный_кабинет.html';
+        } 
+        else if (userStatus === 'loggedin') {
+            window.location.href = 'вход.html';
+        } 
+        else if (userStatus === 'admin') {
+            window.location.href = 'Вход_как_админ.html';
+        } 
+        else {
+            alert('Пожалуйста, войдите или зарегистрируйтесь');
+            window.location.href = 'Регистрация.html';
+        }
+    });
+    const stars = document.querySelectorAll('.star');
+
+stars.forEach((star, index) => {
+  star.addEventListener('click', () => {
+    // Получаем текущее значение звезды (1-5)
+    const rating = star.getAttribute('data-value');
+    
+    // Сбрасываем все звезды
+    stars.forEach(s => s.classList.remove('active'));
+    
+    // Активируем звезды от 1 до нажатой
+    for (let i = 0; i <= index; i++) {
+      stars[i].classList.add('active');
+    }
+    
+    // Если нажата 5-я, активируем все (логика уже выполнена циклом выше)
+    console.log(`Рейтинг: ${rating}`);
+  });
+});
+
+</script>
+</body>
+</html>

@@ -1,0 +1,690 @@
+.container{
+    width: 100%;
+    height: auto;
+     margin-bottom: 20px;
+     padding-bottom: 200px;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* 100% высоты экрана */
+}
+
+html, body {
+  width: 100%;
+  overflow-x: hidden;  /* убираем горизонтальный скролл */
+  margin: 0%;
+  padding: 0%;
+}
+/* Кнопка "Подробнее" */
+.distribut{
+    background-color: rgb(235, 191, 191);
+    width: 250px;
+    height: 75px;
+    border-radius: 25px;
+    border-color: rgb(235, 191, 191);
+    box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.5);
+    position: relative;
+    left: 40%;
+    margin-bottom: 50px;
+    
+}
+/* Окно (фон) */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+}
+
+/* Белый контейнер */
+.modal-content {
+    background-color: rgb(66, 65, 65);
+    margin: 15% auto;
+    padding: 20px;
+    width: 80%;
+    max-width: 400px;
+    border-radius: 10px;
+    position: relative;
+}
+
+/* Крестик */
+.close {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.close:hover {
+    color: red;
+}
+/* Конец */
+body,
+html {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+/* Контент подстраивается, подвал внизу */
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;  /* забирает всё свободное место */
+}
+header{
+    width: 100%;
+    height: 50px;
+    background-color: rgb(189, 153, 188);
+}
+a{
+     text-decoration: none;
+}
+.logo{
+    top: 5px;
+    position: relative;
+    left: 3%;
+    
+}
+.logop{
+    position: relative;
+    left: 75%;
+    color: black;
+    bottom: 35px;
+   word-spacing: 10px;
+}
+.nowrap {
+  display: inline-block;
+  word-spacing: normal;
+}
+body{
+    background-color: rgb(127, 113, 128);
+}
+.footer{
+    width: 100%;
+    height: 50px;
+    background-color: rgb(189, 153, 188);
+    position: relative;
+    bottom: 0%;
+    top: 100%;
+     margin-top: 0;      /* убираем отступ сверху */
+  margin-bottom: 0;   /* убираем отступ снизу */
+}
+/* Главная страница */
+.poster{
+    width: 100% ;
+    height: 1000px;
+   
+}
+.Toorpost{
+    	transform: rotate(30deg);
+        color: red;
+        position: absolute;
+        bottom: 300px;
+        left: 55%;
+}
+h1{
+    color: red;
+    text-align: center;
+    margin-top: 50px;
+
+}
+.circle1{
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    position: relative;
+    background-image: url(img/Бельгия2.jpg);
+      background-color: red;
+      object-fit:  cover;
+      object-position: center;
+      background-repeat: no-repeat;
+       background-size: cover;
+      position:relative;
+      left: 300px;
+      top: 100px;
+}
+.circle2{
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    position: relative;
+    background-image: url(img/япония2.webp);
+      background-color: red;
+      object-fit: cover;
+      object-position: center;
+      position:relative;
+      top: 100px;
+      right: 10%;
+      left: 625px;
+}
+.circle3{
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    position: relative;
+    background-image: url(img/Китай2.webp);
+      background-color: red;
+      object-fit: cover;
+      object-position: center;
+      position:relative;
+      left: 300px;
+      top: 150px;
+}
+.circle4{
+    width: 300px;
+    top: 150px;
+    height: 300px;
+    border-radius: 50%;
+    position: relative;
+    background-image: url(img/Франция\ 3.jpg);
+      background-color: red;
+      object-fit: cover;
+      object-position: center;
+      position:relative;
+      right: 10%;
+      left: 625px;
+}
+.spanish{
+    position: relative;
+    color: white;
+    text-align: center;
+    left: 35%;
+    font-size: 24px ;
+    top: 80%;
+}
+table{
+    align-items: center;
+}
+.rectangle1{
+   width: 300px;
+   height: 450px;
+   background-color:rgb(184, 151, 151);
+   border-radius: 25px;
+   position:relative;
+   top:50px;
+   left: 300px;
+}
+.rectangle2{
+   width: 300px;
+   height: 450px;
+   background-color:rgb(184, 151, 151);
+   border-radius: 25px;
+   position:relative;
+   top:50px;
+   left: 650px;
+   
+}
+.rectangle3{
+   width: 300px;
+   height: 450px;
+   background-color:rgb(184, 151, 151);
+   border-radius: 25px;
+   position:relative;
+   top:100px;
+   left: 300px;
+   
+
+}
+.rectangle4{
+   width: 300px;
+   height: 450px;
+   background-color:rgb(184, 151, 151);
+   border-radius: 25px;
+    object-fit:contain;
+    position:relative;
+    top:100px;
+    left: 650px;
+}
+.recta1{
+    width: 300px;
+    height: 200px;
+    background-image: url(img/Мужик2.jpg);
+    position:relative;
+    border-radius: 25px;
+    background-color:red;
+    background-size:cover;
+      overflow: hidden;
+      background-position: center;
+       background-repeat: no-repeat;
+
+}
+.recta2{
+    width: 300px;
+    height: 200px;
+    background-image: url(img/Жен2.webp);
+    position:relative;
+    border-radius: 25px;
+    background-color:red;
+     background-size:contain;
+      overflow: hidden;
+      background-position: center;
+}
+.recta3{
+    width: 300px;
+    height: 200px;
+    background-image: url(img/Жен1.webp);
+    position:relative;
+    border-radius: 25px;
+    background-color:red;
+     object-fit:contain;
+     background-size:contain;
+      overflow: hidden;
+      background-position: center;
+}
+.recta4{
+    width: 300px;
+    height: 200px;
+    background-image: url(img/Мужик1.webp);
+    position:relative;
+    background-color:red;
+     object-fit:contain;
+     border-radius: 25px;
+     background-size:cover;
+      overflow: hidden;
+      background-position: center;
+       background-repeat: no-repeat;
+}
+.spanol{
+    color: white;
+    position: relative;
+   left: 25%;
+    font-size: 14;
+}
+p{
+    color: white;
+    margin-left: 10px;
+}
+.motocycle{
+    width: 400px;
+    height: 500px;
+     background-color:rgb(184, 151, 151);
+     position: relative;
+     z-index: 2;
+     border-radius: 25px;
+     left: 15%;
+     top: 60px;
+
+}
+input[type="text"],input[type="tel"],input[type=email], input[type="password"], textarea {
+  border: none; /* Удаляет границы вокруг полей ввода */
+  outline: none; /* Опционально: удаляет стандартную границу при фокусе */
+  border-bottom: 1px solid #000000;
+  width: 75%;
+  margin-top: 35px;
+  background: none;
+  position: relative;
+  left: 10px;
+  width: 75%;
+  margin-top: 50px;
+}
+::placeholder{
+    color: white;
+}
+input[type="checkbox"]{
+accent-color: rgb(237, 100, 100);
+width: 20px;
+height: 20px;
+border-radius: 25px;
+box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.5);
+}
+button{
+    width:200px ;
+    height: 50px;
+    border-radius: 15px;
+box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.5);
+background-color: rgb(237, 100, 100);
+color: white;
+border-color:rgb(237, 100, 100) ;
+position: relative;
+left: 60px;
+top: 15px;
+}
+.sale{
+    color:rgb(173, 100, 237);
+    position: relative;
+    left: 55%;
+    bottom: 440px;
+}
+.footer-text{
+    position: relative;
+    color: white;
+    left: 40%;
+    top: 15px;
+}
+
+
+.check{
+    position: relative;
+    margin-top: 15px;
+    margin-bottom: 15px;
+    left: 220px;
+    bottom: 30px;
+}
+.p-check{
+    position: relative;
+    right: 200px !important;
+    top:25px;
+}
+/* ТУРЫ ПО СТРАНАМ */
+h2{
+    margin-top: 25px;
+}
+.img-center{
+   position: relative;
+   left: 10px;
+   margin-top: 15px;
+}
+.Brus{
+    color: white;
+    align-items: center;
+    position: relative;
+}
+.step{
+    margin-top: 25px;
+}
+/* Регистрация */
+.form-registr{
+    align-items: center;
+    margin-top: 25px;
+}
+input[type=checkbox]{
+    box-shadow:0px 10px 20px rgba(0, 0, 0, 0.5) ;
+    position: relative;
+    width: 25px;
+    height: 25px;
+    border-radius: 15px;
+    right: 220px;
+    top: 35px;
+}
+input.special-input {
+  background:none;
+  border: none; /* Удаляет границы вокруг полей ввода */
+  outline: none; /* Опционально: удаляет стандартную границу при фокусе */
+  border-bottom: 1px solid #000000;
+  width: 50%;
+  margin-top: 35px;
+  position: relative;
+  left: 10px;
+  margin-top: 50px;
+  margin-bottom: 25px;
+}
+.registr-block{
+    width: 100%;
+    height: 600px;
+}
+.verify{
+    position: relative;
+    right: 200px;
+    top:35px ;
+}
+.politic{
+    position: relative;
+    top: 100px;
+}
+a{
+    color: white;
+}
+.Registred{
+    position: relative;
+    top: 125px;
+    right: 250px !important;
+}
+.reg-but{
+    position: relative;
+    right: 55px;
+}
+/* Вход */
+.up{
+    position: relative;
+    bottom:300px;
+}
+.upper{
+     position: relative;
+    bottom:300px;
+    right: 50px;
+}
+.verify-email{
+    position: relative;
+    left: 10px;
+}
+.admin{
+    position: relative;
+    bottom: 85px;
+    left: 40%;
+}
+/* Вход от админа */
+#passwordInput {
+    padding: 10px;
+    width: 750px;
+    margin-bottom: 10px;
+}
+#errorMsg {
+    margin-top: 10px;
+    position: relative;
+    top: 30px;
+    left: 35px;
+}
+/* Личный кабинет админа */
+.photo{
+    width: 300px;
+    height: 300px;
+    position: relative;
+    border-radius: 50%;
+       background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: rgb(189, 177, 177)!important;
+    background-size: cover;
+    background-position: center;
+    left: 75px;
+    top: 75px;
+}
+.logoutBtn{
+    position: relative;
+    left: 1250px;
+    bottom: 325px;
+}
+.placeholder{
+    position: relative;
+    color: white;
+    left:80px;
+    top: 125px;
+}
+.admin-fio{
+    position: relative;
+    bottom: 180px;
+    right: 100px;
+}
+.admin-button{
+    position: relative;
+    width: 700px;
+    height: 65px;
+    background-color: rgb(201, 83, 83);
+    right: 100px;
+    margin-bottom: 50px;
+    box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.5);
+}
+.admin-span{
+    position: relative;
+    color: white;
+    right: 200px;
+    font-size: 24px;
+}
+.admin-spans{
+    position: relative;
+    color: white;
+    right: 180px;
+    font-size: 24px;
+}
+.admin-spani{
+    position: relative;
+    color: white;
+    right: 240px;
+    font-size: 24px;
+}
+.admin-spanish{
+    position: relative;
+    color: white;
+    right: 260px;
+    font-size: 24px;
+}
+/* Промокод */
+.promo-but{
+    position: relative;
+    border-radius:20px ;
+    width: 150px;
+    height: 40px;
+    background-color: gray;
+    border-color: gray;
+    left:450px ;
+    bottom: 50px;
+}
+input.sp-input{
+     background-color: rgb(236, 203, 237);
+  border: none; /* Удаляет границы вокруг полей ввода */
+  outline: none; /* Опционально: удаляет стандартную границу при фокусе */
+  border-bottom: 1px solid #000000;
+  width: 250px;
+  margin-top: 35px;
+  position: relative;
+  margin-bottom: 25px;
+  background: none;
+  right: 300px !important;
+}
+.fun-promo{
+    position: relative;
+    right: 200px;
+    margin-top: 75px;
+}
+.promon-but{
+    position: relative;
+    bottom: 200px;
+    left: 550px;
+}
+button:focus, 
+button:active {
+    outline: none;
+    box-shadow: none;
+}
+#pasteBtn:focus, 
+#pasteBtn:active {
+    outline: none;
+    box-shadow: none;
+    background: #007bff; /* Или твой цвет */
+}
+/* Мои путёвки */
+.star{
+font-size: 80px;
+color: rgb(90, 88, 88);
+transition: 0.5s;
+}
+.star.active {
+    color: gold; /* Цвет активной звезды */
+  }
+  .star:hover,
+.star:hover ~ .star {
+  color: #ffda44;
+}
+.spa{
+margin-top:50px;
+}
+/* Мои отзывы */
+.starscrim{
+    font-size: 80px;
+    color: gold;
+    transition: 0.5s;
+    position: relative;
+    bottom: 275px;
+    left: 100px;
+    }
+    .kioto-reviews{
+        position: relative;
+        left: 75px;
+        bottom: 275px;
+    }
+    .reviews-p{
+        font-size: 36px;
+        position: relative;
+        bottom: 250px;
+        left: 75px;
+    }
+    /* Входящие заявки */
+    .bid{
+        position: relative;
+        font-size: 48px;
+        top: 50px;
+        left: 50px;
+    }
+    .h-bid{
+        position: relative;
+        top: 80px;
+    }
+    .bid-img{
+        position: relative;
+        top: 100px;
+    }
+    .bid-td{
+        position: relative;
+        top: 125px;
+        margin-right: 75px;
+        width: 300px;
+        left: 50%;
+    }
+    .bid-but{
+        width:300px ;
+    height: 65px;
+    border-radius: 15px;
+box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.5);
+background-color: rgb(237, 100, 100);
+color: white;
+border-color:rgb(237, 100, 100) ;
+position: relative;
+left: 60px;
+top: 15px;
+    }
+    .bid-tds{
+        position: relative;
+        top: 125px;
+        margin-right: 75px;
+        width: 300px;
+        left: 25%;
+        
+    }
+    /* Проверка пользователей */
+    .index-fio{
+        position: relative;
+        left: 300px;
+        top: 50px;
+    }
+    .index-p{
+        position: relative;
+        top: 150px;
+        left: 50px;
+    }
+    .index-but{
+        width:300px ;
+    height: 65px;
+    border-radius: 15px;
+box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.5);
+background-color: rgb(237, 100, 100);
+color: white;
+border-color:rgb(237, 100, 100) ;
+position: relative;
+left:80px;
+top: 50px;
+    }
